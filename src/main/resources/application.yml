@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: java-crud-login-system
+
+  profiles:
+    active: dev
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${GMAIL_USERNAME:}
+    password: ${GMAIL_APP_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+  error:
+    include-message: always
+    include-binding-errors: always
+
+app:
+  jwtSecret: ${JWT_SECRET:mySecretKeyForJWTTokenGenerationAndValidationPurposeOnlyChangeThisInProduction}
+  jwtExpirationMs: 900000        # 15 minutes
+  refreshTokenExpirationMs: 604800000  # 7 days
+  baseUrl: ${APP_BASE_URL:http://localhost:8080}
+  emailVerificationExpirationMs: 86400000  # 24 hours
+
+logging:
+  level:
+    root: INFO
+    com.example.crudlogin: DEBUG
+    org.springframework.security: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %logger{36} - %msg%n"
